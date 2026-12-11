@@ -1,5 +1,3 @@
-
-
 // =========================================================
 // PARTE B: DATOS DE LOS PROYECTOS (CAMBIA AQUÍ TUS ENLACES)
 // =========================================================
@@ -185,16 +183,17 @@ document.addEventListener("keydown", (event) => {
 });
 
 // =========================================================
-// PARTE E: PINTAR LAS TARJETAS CON FOTO AL LADO
+// PARTE E: PINTAR LAS TARJETAS CON FOTO AL LADO Y ANIMACIÓN
 // =========================================================
 function pintarTarjetasProyectos() {
   if (!gridProyectos) return;
 
   gridProyectos.innerHTML = "";
 
-  proyectosPortfolio.forEach((juego) => {
+  proyectosPortfolio.forEach((juego, indice) => {
     const tarjeta = document.createElement("article");
-    tarjeta.className = "tarjeta-proyecto";
+    tarjeta.className = "tarjeta-proyecto animar-entrada";
+    tarjeta.style.transitionDelay = `${Math.min(indice * 65, 390)}ms`;
 
     const img = document.createElement("img");
     img.className = "tarjeta-imagen";
@@ -227,11 +226,51 @@ function pintarTarjetasProyectos() {
     tarjeta.appendChild(info);
 
     tarjeta.addEventListener("click", () => {
-      abrirModal(juego);
+      tarjeta.classList.add("pulsada");
+      setTimeout(() => {
+        tarjeta.classList.remove("pulsada");
+        abrirModal(juego);
+      }, 110);
     });
 
     gridProyectos.appendChild(tarjeta);
   });
 }
 
+// =========================================================
+// PARTE F: ANIMACIONES AL HACER SCROLL
+// =========================================================
+function activarAnimacionesScroll() {
+  const elementosContacto = document.querySelectorAll(
+    ".encabezado-seccion, .tarjeta-contacto"
+  );
+  elementosContacto.forEach((el, i) => {
+    el.classList.add("animar-entrada");
+    el.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
+  });
+
+  const elementos = document.querySelectorAll(".animar-entrada");
+  if (!elementos.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    elementos.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observador.unobserve(entrada.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  elementos.forEach((el) => observador.observe(el));
+}
+
 pintarTarjetasProyectos();
+activarAnimacionesScroll();
