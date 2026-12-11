@@ -89,6 +89,7 @@ body {
   align-items: center;
   gap: 16px;
   animation: aparecerPortada 0.55s ease-out both;
+  z-index: 3;
 }
 
 .marca {
@@ -117,6 +118,7 @@ body {
   font-weight: bold;
   padding-bottom: 3px;
   transition: color 0.2s ease, transform 0.2s ease;
+  
 }
 
 .enlaces a::after {
@@ -133,10 +135,12 @@ body {
 .enlaces a:hover {
   color: #7bdff2;
   transform: translateY(-1px);
+  
 }
 
 .enlaces a:hover::after {
   width: 100%;
+  
 }
 
 /* 4. TEXTOS Y BOTONES DE LA PORTADA */
@@ -159,6 +163,7 @@ body {
   font-weight: bold;
   letter-spacing: 1px;
   margin-bottom: 16px;
+  
 }
 
 h1 {
