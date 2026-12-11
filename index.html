@@ -1,0 +1,165 @@
+<!-- Indica al navegador que este documento usa HTML5 moderno -->
+<!DOCTYPE html>
+<!-- El idioma principal de la web es español -->
+<html lang="es">
+<head>
+  <!-- Permite usar tildes, eñes y símbolos sin caracteres raros -->
+  <meta charset="UTF-8">
+  <!-- Hace que la web se adapte bien a pantallas de móvil y tablet -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>JL Developer — Videojuegos & Gameplay</title>
+  <!-- Conecta este HTML con nuestra hoja de estilos CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       SECCIÓN 1: PORTADA PRINCIPAL (HERO) A PANTALLA COMPLETA
+       ========================================================= -->
+  <header class="portada" id="inicio">
+
+    <!-- Capa 1 del fondo: Vídeo .mp4 opcional -->
+    <video class="fondo-video" autoplay muted loop playsinline poster="./media/portada.jpg">
+      <source src="./media/gameplay-fondo.mp4" type="video/mp4">
+    </video>
+
+    <!-- Capa 2 del fondo: Div donde CSS pintará tu GIF animado -->
+    <div class="fondo-gif" id="fondo-gif"></div>
+
+    <!-- Capa 4 del fondo: Filtro oscuro semitransparente para que las letras resalten -->
+    <div class="velo-oscuro"></div>
+
+    <!-- Barra de navegación superior -->
+    <nav class="barra-superior">
+      <a href="#inicio" class="marca">JL Developer</a>
+      <div class="enlaces">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+
+    <!-- Bloque central de texto y botones de la portada -->
+    <div class="contenido-portada">
+      <span class="etiqueta-estudio">ESTUDIO & DESARROLLO INDIE</span>
+      <h1>JL Developer</h1>
+      <p class="subtitulo">
+        Desarrollo de videojuegos en Unity y C#, mecánicas propias, prototipos jugables y sistemas hechos desde cero.
+      </p>
+
+      <div class="acciones-portada">
+        <a href="#proyectos" class="btn-principal">Ver proyectos</a>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECCIÓN 2: CUADRÍCULA DE PROYECTOS CON IMAGEN AL LADO
+       ========================================================= -->
+  <main>
+    <section id="proyectos" class="seccion-proyectos">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion">PORTFOLIO</span>
+        <h2>Proyectos destacados</h2>
+        <p class="texto-apoyo">
+          Haz clic en cualquier proyecto para abrir su ficha completa.
+        </p>
+      </div>
+
+      <!-- JavaScript inyectará aquí cada tarjeta con su imagen -->
+      <div id="grid-proyectos" class="grid-proyectos"></div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: CONTACTO (LINKEDIN, GMAIL, LINKTREE)
+         ========================================================= -->
+    <section id="contacto" class="seccion-contacto">
+      <div class="encabezado-seccion">
+        <span class="etiqueta-seccion">CONTACTO</span>
+        <h2>Hablemos</h2>
+        <p class="texto-apoyo">
+          ¿Quieres hablar sobre desarrollo en Unity y C#, colaboraciones o proyectos? Aquí tienes mis enlaces directos.
+        </p>
+      </div>
+
+      <div class="grid-contacto">
+        <!-- Tarjeta 1: LinkedIn (cambia URL y texto por los tuyos) -->
+        <a
+          href="https://www.linkedin.com/in/javier-liñán-ba712b359"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tarjeta-contacto"
+        >
+          <span class="contacto-etiqueta">RED PROFESIONAL</span>
+          <h3>LinkedIn</h3>
+          <p class="contacto-dato">Accede desde LinkedIn</p>
+          <span class="contacto-accion">Abrir perfil →</span>
+        </a>
+
+        <!-- Tarjeta 2: Gmail (cambia tu correo en href y en el texto) -->
+        <a
+          href="mailto:tu-correo@gmail.com"
+          class="tarjeta-contacto"
+        >
+          <span class="contacto-etiqueta">javiermoso188gmail.com</span>
+          <h3>Gmail</h3>
+          <p class="contacto-dato">javiermoso188gmail.com</p>
+          <span class="contacto-accion">Enviar correo →</span>
+        </a>
+
+        <!-- Tarjeta 3: Linktree (cambia tu-usuario por tu enlace real) -->
+        <a
+          href="https://linktr.ee/JL_GameDeveloper"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tarjeta-contacto"
+        >
+          <span class="contacto-etiqueta">ENLACES & REDES</span>
+          <h3>Linktree</h3>
+          <p class="contacto-dato">Accede a mi Linktree</p>
+          <span class="contacto-accion">Abrir Linktree →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECCIÓN 4: MODAL (FICHA AMPLIADA OCULTA POR DEFECTO)
+       ========================================================= -->
+  <div id="modal-proyecto" class="modal-fondo" aria-hidden="true">
+    <div class="modal-caja" role="dialog" aria-modal="true">
+      <!-- Botón X para cerrar el modal -->
+      <button id="btn-cerrar-modal" class="modal-cerrar" type="button" aria-label="Cerrar ficha">
+        &times;
+      </button>
+
+      <!-- Imagen grande del proyecto seleccionado -->
+      <img id="modal-imagen" class="modal-imagen" src="" alt="Captura del proyecto">
+
+      <!-- Textos y detalles ampliados -->
+      <div class="modal-contenido">
+        <span id="modal-motor" class="badge-motor"></span>
+        <h3 id="modal-titulo"></h3>
+        <p id="modal-descripcion-larga"></p>
+        <ul id="modal-detalles" class="lista-detalles"></ul>
+
+        <!-- Enlace directo del proyecto (se actualiza desde app.js al abrir el modal) -->
+        <a id="modal-enlace" class="btn-principal modal-enlace" target="_blank" rel="noopener noreferrer">
+          Abrir enlace del proyecto →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECCIÓN 5: PIE DE PÁGINA
+       ========================================================= -->
+  <footer class="pie">
+    <p>JL Developer — Hecho por Javier</p>
+  </footer>
+
+  <!-- Cargamos el JavaScript al final para asegurarnos de que todo el HTML ya existe -->
+  <script src="app.js"></script>
+</body>
+</html>
