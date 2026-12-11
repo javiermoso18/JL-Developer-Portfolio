@@ -1,0 +1,427 @@
+/* 1. RESET BÁSICO: Quita márgenes por defecto y facilita medir cajas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Desplazamiento suave al pulsar enlaces internos (#proyectos, #contacto) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilo general de toda la web */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0d0f17;
+  color: #ffffff;
+}
+
+/* 2. PORTADA (HERO) */
+.portada {
+  position: relative;       /* Referencia para posicionar las capas de fondo dentro */
+  min-height: 100vh;        /* Ocupa al menos el 100% del alto de pantalla */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 6%;
+  overflow: hidden;
+}
+
+/* Estilos compartidos por las 3 capas de fondo */
+.fondo-video,
+.fondo-gif,
+.fondo-imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  z-index: -3;
+}
+
+/* Fondo GIF animado (cambia el nombre si tu archivo se llama distinto) */
+.fondo-gif {
+  background-image: url("./media/gameplay-fondo.gif");
+  display: block;
+  z-index: -2;
+}
+
+
+/* Filtro oscuro para que los textos blancos siempre se lean bien */
+.velo-oscuro {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 20, 0.65) 0%,
+    rgba(10, 12, 20, 0.88) 100%
+  );
+  z-index: -1;
+}
+
+/* 3. BARRA SUPERIOR */
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.marca {
+  color: #7bdff2;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.enlaces {
+  display: flex;
+  gap: 20px;
+}
+
+.enlaces a {
+  color: #f0f4ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.enlaces a:hover {
+  color: #7bdff2;
+}
+
+/* 4. TEXTOS Y BOTONES DE LA PORTADA */
+.contenido-portada {
+  max-width: 720px;
+  margin: auto 0;
+  padding: 48px 0;
+}
+
+.etiqueta-estudio {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(129, 51, 224, 0.35);
+  border: 1px solid #9d5cff;
+  color: #e6d6ff;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.subtitulo {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #d7dcf0;
+  margin-bottom: 28px;
+}
+
+.acciones-portada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-principal,
+.btn-secundario {
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+.btn-principal {
+  background-color: #8133e0;
+  color: #ffffff;
+}
+
+.btn-principal:hover {
+  background-color: #9648f5;
+}
+
+.btn-secundario {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-secundario:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* 5. SECCIÓN DE PROYECTOS (TARJETAS CON FOTO AL LADO) */
+.seccion-proyectos {
+  padding: 72px 6%;
+}
+
+.seccion-proyectos h2,
+.seccion-contacto h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.texto-apoyo {
+  color: #b5bdd6;
+}
+
+.encabezado-seccion {
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+
+.etiqueta-seccion {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  color: #7bdff2;
+  margin-bottom: 8px;
+}
+
+/* Lista vertical de tarjetas anchas */
+.grid-proyectos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cada tarjeta coloca la imagen a la izquierda y el texto a la derecha */
+.tarjeta-proyecto {
+  background-color: #151926;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-proyecto:hover {
+  transform: translateY(-4px);
+  border-color: #9d5cff;
+}
+
+/* Imagen lateral de la tarjeta */
+.tarjeta-imagen {
+  width: 280px;
+  min-height: 200px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #0d0f17;
+}
+
+/* Bloque de textos a la derecha */
+.tarjeta-info {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.badge-motor {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(129, 51, 224, 0.28);
+  color: #e6d6ff;
+  border: 1px solid rgba(157, 92, 255, 0.45);
+}
+
+.tarjeta-proyecto h3 {
+  font-size: 1.4rem;
+}
+
+.tarjeta-proyecto p {
+  color: #c6cde3;
+  line-height: 1.5;
+  font-size: 0.96rem;
+}
+
+.ver-ficha-hint {
+  margin-top: auto;
+  color: #7bdff2;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* En móviles o pantallas estrechas, ponemos la foto arriba y el texto abajo */
+@media (max-width: 700px) {
+  .tarjeta-proyecto {
+    flex-direction: column;
+  }
+
+  .tarjeta-imagen {
+    width: 100%;
+    height: 190px;
+  }
+}
+
+/* 6. SECCIÓN DE CONTACTO */
+.seccion-contacto {
+  padding: 72px 6%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.grid-contacto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta-contacto {
+  background-color: #151926;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 22px;
+  text-decoration: none;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-contacto:hover {
+  transform: translateY(-4px);
+  border-color: #9d5cff;
+}
+
+.contacto-etiqueta {
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #9d5cff;
+}
+
+.tarjeta-contacto h3 {
+  font-size: 1.3rem;
+}
+
+.contacto-dato {
+  color: #c6cde3;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.contacto-accion {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #7bdff2;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* 7. MODAL / FICHA AMPLIADA */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(5, 7, 13, 0.85);
+  display: none;            /* Oculto por defecto */
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Clase que añade JavaScript para mostrar el modal */
+.modal-fondo.abierto {
+  display: flex;
+}
+
+.modal-caja {
+  position: relative;
+  background-color: #161b2b;
+  border: 1px solid #9d5cff;
+  border-radius: 16px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(10, 12, 20, 0.8);
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-cerrar:hover {
+  background-color: #8133e0;
+}
+
+.modal-imagen {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-contenido {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-contenido h3 {
+  font-size: 1.75rem;
+}
+
+.modal-contenido p {
+  color: #d7dcf0;
+  line-height: 1.6;
+}
+
+.lista-detalles {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9fb0d9;
+  font-size: 0.95rem;
+}
+
+/* Botón/enlace directo dentro del modal: evitamos que flex lo aplaste */
+.modal-enlace {
+  align-self: flex-start;
+  margin-top: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 8. PIE DE PÁGINA */
+.pie {
+  padding: 24px 6%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #98a2c2;
+  text-align: center;
+}
