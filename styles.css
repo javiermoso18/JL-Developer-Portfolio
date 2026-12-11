@@ -15,40 +15,60 @@ body {
   font-family: Arial, sans-serif;
   background-color: #0d0f17;
   color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   KEYFRAMES DE ANIMACIONES
+   ========================================================= */
+@keyframes aparecerPortada {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes entrarModal {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 /* 2. PORTADA (HERO) */
 .portada {
-  position: relative;       /* Referencia para posicionar las capas de fondo dentro */
-  min-height: 100vh;        /* Ocupa al menos el 100% del alto de pantalla */
+  position: relative;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 24px 6%;
   overflow: hidden;
+  background-color: #0d0f17;
+  z-index: 0;
 }
 
-/* Estilos compartidos por las 3 capas de fondo */
-.fondo-video,
-.fondo-gif,
-.fondo-imagen {
+/* Fondo GIF animado permanente sin destello de capa previa */
+.fondo-gif {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background-color: #0d0f17;
+  background-image: url("./media/gameplay-fondo.gif");
   background-size: cover;
   background-position: center;
-  z-index: -3;
+  background-repeat: no-repeat;
+  z-index: 1;
 }
-
-/* Fondo GIF animado (cambia el nombre si tu archivo se llama distinto) */
-.fondo-gif {
-  background-image: url("./media/gameplay-fondo.gif");
-  display: block;
-  z-index: -2;
-}
-
 
 /* Filtro oscuro para que los textos blancos siempre se lean bien */
 .velo-oscuro {
@@ -59,7 +79,7 @@ body {
     rgba(10, 12, 20, 0.65) 0%,
     rgba(10, 12, 20, 0.88) 100%
   );
-  z-index: -1;
+  z-index: 2;
 }
 
 /* 3. BARRA SUPERIOR */
@@ -68,6 +88,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  animation: aparecerPortada 0.55s ease-out both;
 }
 
 .marca {
@@ -76,6 +97,12 @@ body {
   font-size: 1.25rem;
   font-weight: bold;
   letter-spacing: 0.5px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.marca:hover {
+  transform: translateY(-1px);
+  color: #a8ecfa;
 }
 
 .enlaces {
@@ -84,13 +111,32 @@ body {
 }
 
 .enlaces a {
+  position: relative;
   color: #f0f4ff;
   text-decoration: none;
   font-weight: bold;
+  padding-bottom: 3px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.enlaces a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #7bdff2;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .enlaces a:hover {
   color: #7bdff2;
+  transform: translateY(-1px);
+}
+
+.enlaces a:hover::after {
+  width: 100%;
 }
 
 /* 4. TEXTOS Y BOTONES DE LA PORTADA */
@@ -98,6 +144,8 @@ body {
   max-width: 720px;
   margin: auto 0;
   padding: 48px 0;
+  animation: aparecerPortada 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 3;
 }
 
 .etiqueta-estudio {
@@ -141,15 +189,27 @@ h1 {
   cursor: pointer;
   text-decoration: none;
   border: none;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-principal {
   background-color: #8133e0;
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(129, 51, 224, 0.28);
 }
 
 .btn-principal:hover {
   background-color: #9648f5;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(150, 72, 245, 0.45);
+}
+
+.btn-principal:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 10px rgba(129, 51, 224, 0.3);
 }
 
 .btn-secundario {
@@ -160,6 +220,11 @@ h1 {
 
 .btn-secundario:hover {
   background-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.btn-secundario:active {
+  transform: scale(0.96);
 }
 
 /* 5. SECCIÓN DE PROYECTOS (TARJETAS CON FOTO AL LADO) */
@@ -207,12 +272,23 @@ h1 {
   display: flex;
   flex-direction: row;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 .tarjeta-proyecto:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: #9d5cff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Efecto al pulsar la ficha antes de abrir el modal */
+.tarjeta-proyecto:active,
+.tarjeta-proyecto.pulsada {
+  transform: scale(0.98);
+  border-color: #7bdff2;
 }
 
 /* Imagen lateral de la tarjeta */
@@ -222,6 +298,11 @@ h1 {
   object-fit: cover;
   flex-shrink: 0;
   background-color: #0d0f17;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarjeta-proyecto:hover .tarjeta-imagen {
+  transform: scale(1.04);
 }
 
 /* Bloque de textos a la derecha */
@@ -259,6 +340,12 @@ h1 {
   color: #7bdff2;
   font-size: 0.9rem;
   font-weight: bold;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.tarjeta-proyecto:hover .ver-ficha-hint {
+  color: #a8ecfa;
+  transform: translateX(4px);
 }
 
 /* En móviles o pantallas estrechas, ponemos la foto arriba y el texto abajo */
@@ -295,12 +382,20 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .tarjeta-contacto:hover {
   transform: translateY(-4px);
   border-color: #9d5cff;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta-contacto:active {
+  transform: scale(0.975);
 }
 
 .contacto-etiqueta {
@@ -326,6 +421,26 @@ h1 {
   color: #7bdff2;
   font-size: 0.9rem;
   font-weight: bold;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.tarjeta-contacto:hover .contacto-accion {
+  color: #a8ecfa;
+  transform: translateX(4px);
+}
+
+/* Animación de entrada al hacer scroll */
+.animar-entrada {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animar-entrada.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* 7. MODAL / FICHA AMPLIADA */
@@ -333,16 +448,22 @@ h1 {
   position: fixed;
   inset: 0;
   background-color: rgba(5, 7, 13, 0.85);
-  display: none;            /* Oculto por defecto */
+  display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
   z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
 /* Clase que añade JavaScript para mostrar el modal */
 .modal-fondo.abierto {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .modal-caja {
@@ -355,6 +476,17 @@ h1 {
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  transform: scale(0.94) translateY(14px);
+  opacity: 0;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.modal-fondo.abierto .modal-caja {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  animation: entrarModal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-cerrar {
@@ -370,10 +502,16 @@ h1 {
   font-size: 1.5rem;
   cursor: pointer;
   line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .modal-cerrar:hover {
   background-color: #8133e0;
+  transform: rotate(90deg) scale(1.06);
+}
+
+.modal-cerrar:active {
+  transform: scale(0.92);
 }
 
 .modal-imagen {
@@ -424,4 +562,24 @@ h1 {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: #98a2c2;
   text-align: center;
+}
+
+/* Respeto a movimiento reducido en el sistema */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animar-entrada {
+    opacity: 1;
+    transform: none;
+  }
 }
